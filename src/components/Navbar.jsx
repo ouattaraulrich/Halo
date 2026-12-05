@@ -1,8 +1,12 @@
+
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Download, Github, Sparkles } from 'lucide-react';
+import { Download, Github } from 'lucide-react';
 
-export default function Navbar({ onDownloadClick }) {
+const DOWNLOAD_URL =
+  'https://github.com/ouattaraulrich/Halo-Project/releases/download/v1.0.0/Halo-Setup-1.0.0.exe';
+
+export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -52,23 +56,26 @@ export default function Navbar({ onDownloadClick }) {
         {/* Actions */}
         <div className="flex items-center gap-2.5">
           <a
-            href="https://github.com"
+            href="https://github.com/ouattaraulrich/Halo-Project"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className="p-2 rounded-full text-zinc-400 hover:text-white hover:bg-white/10 transition-all"
             aria-label="GitHub"
           >
             <Github className="w-4 h-4" />
           </a>
-          <motion.button
+
+          {/* Téléchargement Windows */}
+          <motion.a
+            href={DOWNLOAD_URL}
+            download="Halo-Setup-1.0.0.exe"
             whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.96 }}
-            onClick={onDownloadClick}
             className="flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold bg-gradient-to-r from-[#00E5FF] to-[#7C4DFF] text-black shadow-[0_0_20px_rgba(0,229,255,0.35)] hover:shadow-[0_0_28px_rgba(0,229,255,0.6)] transition-shadow"
           >
             <Download className="w-3.5 h-3.5 stroke-[2.5]" />
             <span>Télécharger</span>
-          </motion.button>
+          </motion.a>
         </div>
       </nav>
     </motion.header>
