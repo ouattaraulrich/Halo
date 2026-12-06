@@ -249,48 +249,46 @@ export default function App() {
                   <span>Linux (.AppImage)</span>
                 </button>
               </div>
+              
+<div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-start gap-3 mb-5">
+  <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+  <div className="text-xs text-zinc-300 leading-relaxed">
+    {selectedOS === 'windows' ? (
+      <>
+        Installateur <strong className="text-white">Halo-Setup-1.0.0.exe</strong> (Windows). Téléchargement officiel depuis GitHub.
+      </>
+    ) : (
+      <>
+        Archive portable <strong className="text-white">Halo-1.0.0-x86_64.AppImage</strong> compatible Ubuntu, Fedora et Arch. (Téléchargement bientôt disponible.)
+      </>
+    )}
+  </div>
+</div>
 
-              <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-start gap-3 mb-5">
-                <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
-                <div className="text-xs text-zinc-300 leading-relaxed">
-                  {selectedOS === 'windows' ? (
-                    <>
-                      Installateur signé <strong className="text-white">Halo-Setup-1.0.0.exe</strong> (x64 & ARM64). Aucune dépendance requise.
-                    </>
-                  ) : (
-                    <>
-                      Archive portable <strong className="text-white">Halo-1.0.0-x86_64.AppImage</strong> compatible Ubuntu, Fedora et Arch. (Téléchargement bientôt disponible.)
-                    </>
-                  )}
-                </div>
-              </div>
+<a
+  href={
+    selectedOS === 'windows'
+      ? 'https://github.com/ouattaraulrich/Halo-Project/releases/download/v1.0.0/Halo-Setup-1.0.0.exe'
+      : undefined
+  }
+  aria-disabled={selectedOS !== 'windows'}
+  onClick={(e) => {
+    if (selectedOS !== 'windows') {
+      e.preventDefault();
+      return;
+    }
+    setDownloadModal(false);
+  }}
+  className={`w-full flex items-center justify-center gap-2 py-3 rounded-xl font-semibold text-sm bg-gradient-to-r from-[#00E5FF] to-[#7C4DFF] text-black hover:opacity-95 transition ${
+    selectedOS !== 'windows' ? 'opacity-50 cursor-not-allowed' : ''
+  }`}
+>
+  <Download className="w-4 h-4 stroke-[2.5]" />
+  <span>
+    {selectedOS === 'windows'
+      ? 'Lancer le téléchargement (.exe)'
+      : 'Téléchargement Linux bientôt disponible'}
+  </span>
+</a>
 
-              <a
-                href={selectedOS === 'windows' ? WINDOWS_DOWNLOAD_URL : undefined}
-                download={selectedOS === 'windows' ? 'Halo-Setup-1.0.0.exe' : undefined}
-                aria-disabled={selectedOS !== 'windows'}
-                onClick={(e) => {
-                  if (selectedOS !== 'windows') {
-                    e.preventDefault();
-                    return;
-                  }
-                  setDownloadModal(false);
-                }}
-                className={`w-full flex items-center justify-center gap-2 py-3 rounded-xl font-semibold text-sm bg-gradient-to-r from-[#00E5FF] to-[#7C4DFF] text-black hover:opacity-95 transition ${
-                  selectedOS !== 'windows' ? 'opacity-50 cursor-not-allowed' : ''
-                }`}
-              >
-                <Download className="w-4 h-4 stroke-[2.5]" />
-                <span>
-                  {selectedOS === 'windows'
-                    ? 'Lancer le téléchargement (.exe)'
-                    : 'Téléchargement Linux bientôt disponible'}
-                </span>
-              </a>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
-  );
-}
+             
