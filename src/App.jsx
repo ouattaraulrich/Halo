@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
@@ -12,6 +13,9 @@ import {
 import Navbar from './components/Navbar';
 import IslandSimulator from './components/IslandSimulator';
 import Features from './components/Features';
+
+const WINDOWS_DOWNLOAD_URL =
+  'https://github.com/ouattaraulrich/Halo-Project/releases/download/v1.0.0/Halo-Setup-1.0.0.exe';
 
 export default function App() {
   const [downloadModal, setDownloadModal] = useState(false);
@@ -255,23 +259,32 @@ export default function App() {
                     </>
                   ) : (
                     <>
-                      Archive portable <strong className="text-white">Halo-1.0.0-x86_64.AppImage</strong> compatible Ubuntu, Fedora et Arch.
+                      Archive portable <strong className="text-white">Halo-1.0.0-x86_64.AppImage</strong> compatible Ubuntu, Fedora et Arch. (Téléchargement bientôt disponible.)
                     </>
                   )}
                 </div>
               </div>
 
               <a
-                href="#download-ready"
+                href={selectedOS === 'windows' ? WINDOWS_DOWNLOAD_URL : undefined}
+                download={selectedOS === 'windows' ? 'Halo-Setup-1.0.0.exe' : undefined}
+                aria-disabled={selectedOS !== 'windows'}
                 onClick={(e) => {
-                  e.preventDefault();
+                  if (selectedOS !== 'windows') {
+                    e.preventDefault();
+                    return;
+                  }
                   setDownloadModal(false);
                 }}
-                className="w-full flex items-center justify-center gap-2 py-3 rounded-xl font-semibold text-sm bg-gradient-to-r from-[#00E5FF] to-[#7C4DFF] text-black hover:opacity-95 transition"
+                className={`w-full flex items-center justify-center gap-2 py-3 rounded-xl font-semibold text-sm bg-gradient-to-r from-[#00E5FF] to-[#7C4DFF] text-black hover:opacity-95 transition ${
+                  selectedOS !== 'windows' ? 'opacity-50 cursor-not-allowed' : ''
+                }`}
               >
                 <Download className="w-4 h-4 stroke-[2.5]" />
                 <span>
-                  Lancer le téléchargement ({selectedOS === 'windows' ? '.exe' : '.AppImage'})
+                  {selectedOS === 'windows'
+                    ? 'Lancer le téléchargement (.exe)'
+                    : 'Téléchargement Linux bientôt disponible'}
                 </span>
               </a>
             </motion.div>
