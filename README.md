@@ -1,16 +1,23 @@
-# Halo — La Dynamic Island pour PC
+# Halo, l'île animée pour Windows
 
-Site vitrine officiel de **Halo**, développé avec **React**, **Vite**, **Tailwind CSS** et **Framer Motion**.
-
-## Installation en local
+Site vitrine de **Halo** : React, Vite, Tailwind CSS, Framer Motion, GSAP ScrollTrigger, Lenis et un shader WebGL natif.
 
 ```bash
 npm install
 npm run dev
+npm test        # horloge de la section « Une journée »
+npm run build
 ```
 
-## Déploiement sur Vercel
+## Où modifier quoi
 
-1. Poussez ce dossier sur un dépôt **GitHub**, **GitLab** ou **Bitbucket**.
-2. Importez le projet sur [Vercel](https://vercel.com).
-3. Vercel détecte automatiquement **Vite** (`npm run build` -> dossier `dist`) et déploie le site en quelques secondes.
+- `src/lib/release.js` : version, taille, empreinte et lien de l'installateur. À mettre à jour à chaque version.
+- `src/lib/day.js` : textes et états de la section « Une journée ».
+- `src/lib/sky.js` : couleurs du ciel, anneau et ton du texte.
+- `src/lib/useScroll.js` : état du ciel et de l'île pour chaque section, descente en scène.
+- `src/components/island/views.jsx` : contenu et dimensions de chaque état de l'île.
+- `src/index.css` et `tailwind.config.js` : jetons du design system.
+
+## Déploiement
+
+Vercel détecte Vite (`npm run build`, dossier `dist`). Les installateurs sont publiés dans le dépôt public [halo-releases](https://github.com/ouattaraulrich/halo-releases).
