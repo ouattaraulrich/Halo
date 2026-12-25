@@ -1,0 +1,6 @@
+export const NAV_LINKS = [
+  { href: '#journee', label: 'Une journée' },
+  { href: '#essai', label: 'Essayer' },
+  { href: '#reglages', label: 'Réglages' },
+  { href: '#installation', label: 'Installation' },
+];
