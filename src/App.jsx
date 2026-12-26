@@ -3,6 +3,7 @@ import Navbar from './components/Navbar';
 import Sky from './components/Sky';
 import Island from './components/island/Island';
 import { IslandProvider, useIsland } from './components/island/IslandContext';
+import Alerts from './components/sections/Alerts';
 import Closing from './components/sections/Closing';
 import Day from './components/sections/Day';
 import Demo from './components/sections/Demo';
@@ -36,6 +37,7 @@ function Page() {
         <Demo />
         <Settings />
         <Screens />
+        <Alerts />
         <Install />
         <Closing />
       </main>

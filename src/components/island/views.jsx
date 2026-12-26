@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import {
-  BatteryCharging, Check, ChevronUp, FileText, MessageCircle, Pause, Play, SkipBack, SkipForward, Timer, Volume2,
+  AlarmClock, BatteryCharging, Check, CircleArrowDown, ChevronUp, FileText, MessageCircle, Pause, Play, SkipBack, SkipForward, Timer, Volume2,
 } from 'lucide-react';
 import DownloadButton from '../DownloadButton';
 import { NAV_LINKS } from '../../lib/nav';
@@ -220,6 +220,48 @@ function File({ expanded }) {
   );
 }
 
+/** An alert that waits for an answer: an icon, two lines and one button. */
+function Alert({ expanded, icon: Icon, color, short, title, detail, action, onAction }) {
+  const badge = (size) => (
+    <span className="grid shrink-0 place-items-center rounded-full text-ink" style={{ width: size, height: size, background: color }}>
+      <Icon size={size * 0.54} strokeWidth={2.2} />
+    </span>
+  );
+  if (!expanded) {
+    return <div className="flex w-full items-center gap-2.5 pl-2 pr-4 text-[13px] font-medium">{badge(28)}<span className="truncate">{short}</span></div>;
+  }
+  return (
+    <div className="flex h-full w-full items-center gap-3.5 px-4">
+      {badge(48)}
+      <div className="min-w-0 flex-1">
+        <p className="text-[15px] font-semibold leading-tight">{title}</p>
+        <p className="mt-0.5 text-[13px] text-white/65">{detail}</p>
+      </div>
+      <button type="button" className="h-9 whitespace-nowrap rounded-full bg-white/15 px-3.5 text-[13px] font-semibold transition-colors hover:bg-white/25" onClick={onAction}>{action}</button>
+    </div>
+  );
+}
+
+function Alarm({ expanded }) {
+  const { show } = useIsland();
+  return (
+    <Alert
+      expanded={expanded} icon={AlarmClock} color="#f3c48c" short="Examen, 08:00"
+      title="Examen de maths" detail="Aujourd'hui à 08:00" action="Arrêter" onAction={() => show('rest')}
+    />
+  );
+}
+
+function Update({ expanded }) {
+  const { show } = useIsland();
+  return (
+    <Alert
+      expanded={expanded} icon={CircleArrowDown} color="#a4c9e8" short="Mise à jour"
+      title="Nouvelle version" detail="Réglages conservés" action="Installer" onAction={() => show('message', true, { message: 'Halo est à jour' })}
+    />
+  );
+}
+
 const Drop = () => (
   <div className="m-2 grid h-[calc(100%-1rem)] w-full place-items-center rounded-[26px] border-2 border-dashed border-white/50 text-[14px] font-semibold">Déposez ici</div>
 );
@@ -255,6 +297,8 @@ export const VIEWS = {
   notification: { Content: Notification, compact: [262, 44], expanded: [390, 100] },
   timer: { Content: Countdown, compact: [136, 40], expanded: [348, 96] },
   battery: { Content: Battery, compact: [196, 40], expanded: [320, 104] },
+  alarm: { Content: Alarm, compact: [168, 44], expanded: [390, 92] },
+  update: { Content: Update, compact: [150, 44], expanded: [390, 92] },
   file: { Content: File, compact: [170, 42], expanded: [340, 84] },
   drop: { Content: Drop, expanded: [340, 96] },
   message: { Content: Message, expanded: [312, 50] },

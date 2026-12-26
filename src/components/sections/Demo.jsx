@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { FileText } from 'lucide-react';
 import { pulse } from '../../lib/sky';
+import EventButton from '../EventButton';
 import Title from '../Title';
 import { useIsland } from '../island/IslandContext';
 
@@ -59,7 +60,6 @@ function DraggableFile() {
 }
 
 export default function Demo() {
-  const { view, show } = useIsland();
   return (
     <section id="essai" data-scene="demo" className="flex min-h-svh flex-col justify-center gap-[clamp(3rem,8vh,5.5rem)] px-gutter pb-section pt-[12.5rem]">
       <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
@@ -68,22 +68,7 @@ export default function Demo() {
       </div>
       <div className="grid gap-14 lg:grid-cols-12 lg:items-center">
         <ul className="lg:col-span-8">
-          {ACTIONS.map(({ label, mode }) => {
-            const active = view.mode === mode;
-            return (
-              <li key={mode}>
-                <button
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => { show(mode, true); pulse(); }}
-                  className={`stretch-hover group flex min-h-[3.5rem] w-full items-center gap-4 py-2 text-left text-heading font-semibold ${active ? 'text-fg' : 'text-soft hover:text-fg'}`}
-                >
-                  <span aria-hidden="true" className={`h-3 rounded-full bg-current transition-[width] duration-500 ease-halo ${active ? 'w-12' : 'w-3 group-hover:w-7'}`} />
-                  {label}
-                </button>
-              </li>
-            );
-          })}
+          {ACTIONS.map((action) => <li key={action.mode}><EventButton {...action} /></li>)}
         </ul>
         <div className="lg:col-span-4"><DraggableFile /></div>
       </div>

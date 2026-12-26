@@ -11,6 +11,7 @@ const SCENES = {
   demo: { sky: 'nuit', mode: 'rest' },
   settings: { sky: 'nuit', mode: 'music' },
   screens: { sky: 'aube', mode: 'rest' },
+  alerts: { sky: 'aube', mode: 'alarm', expanded: true },
   install: { sky: 'aube', mode: 'rest' },
   closing: { sky: 'matin', mode: 'download', expanded: true },
 };
