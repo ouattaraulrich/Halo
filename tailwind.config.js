@@ -20,7 +20,7 @@ export default {
       },
       spacing: { gutter: 'clamp(1.25rem, 4.2vw, 4.5rem)', section: 'clamp(7rem, 17vh, 12rem)' },
       transitionTimingFunction: { halo: 'cubic-bezier(0.22, 1, 0.36, 1)' },
-      screens: { wide: '1200px' },
+      screens: { wide: '1320px' },
     },
   },
 };

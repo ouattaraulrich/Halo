@@ -34,7 +34,7 @@ export default function Navbar() {
         </a>
         <nav aria-label="Navigation principale" className="hidden items-center pr-2 wide:flex">
           {NAV_LINKS.map((link) => (
-            <a key={link.href} href={link.href} className="flex h-11 items-center rounded-full px-3 text-[0.9375rem] font-medium text-soft transition-colors hover:text-fg">{link.label}</a>
+            <a key={link.href} href={link.href} className="flex h-11 items-center rounded-full px-2 text-[0.9375rem] font-medium text-soft transition-colors hover:text-fg">{link.label}</a>
           ))}
         </nav>
       </div>

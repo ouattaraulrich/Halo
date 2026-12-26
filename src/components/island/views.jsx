@@ -302,6 +302,6 @@ export const VIEWS = {
   file: { Content: File, compact: [170, 42], expanded: [340, 84] },
   drop: { Content: Drop, expanded: [340, 96] },
   message: { Content: Message, expanded: [312, 50] },
-  menu: { Content: Menu, expanded: [390, 336] },
+  menu: { Content: Menu, expanded: [390, 380] },
   download: { Content: Download, expanded: [280, 60] },
 };
