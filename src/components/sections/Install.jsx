@@ -15,6 +15,24 @@ const FACTS = [
   ['Linux', 'En préparation'],
 ];
 
+const REQUIREMENTS = [
+  ['Processeur', '64\u00a0bits'],
+  ['Mémoire', '4\u00a0Go'],
+  ['Espace libre', '200\u00a0Mo'],
+  ['Internet', 'Facultatif'],
+];
+
+const Facts = ({ items, className = '' }) => (
+  <dl className={`grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4 ${className}`}>
+    {items.map(([term, value]) => (
+      <div key={term}>
+        <dt className="text-small">{term}</dt>
+        <dd className="mt-1 text-[clamp(1.2rem,1.9vw,1.75rem)] font-semibold leading-tight tracking-tight">{value}</dd>
+      </div>
+    ))}
+  </dl>
+);
+
 export default function Install() {
   const { announce } = useIsland();
   const copy = async () => {
@@ -40,15 +58,11 @@ export default function Install() {
       </ol>
 
       <div className="mt-[clamp(4rem,11vh,7rem)] rounded-[2rem] bg-chip p-[clamp(1.5rem,3.4vw,3.25rem)]">
-        <dl className="grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4">
-          {FACTS.map(([term, value]) => (
-            <div key={term}>
-              <dt className="text-small">{term}</dt>
-              <dd className="mt-1 text-[clamp(1.2rem,1.9vw,1.75rem)] font-semibold leading-tight tracking-tight">{value}</dd>
-            </div>
-          ))}
-        </dl>
-        <div className="mt-10 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+        <Facts items={FACTS} />
+        <h3 className="mt-14 text-heading font-semibold">Configuration requise</h3>
+        <p className="mt-2 max-w-[44rem] text-lead">Windows 11, ou Windows 10 à partir de la version 2004 (mai 2020). Rien d'autre à installer, et pas besoin des droits administrateur.</p>
+        <Facts items={REQUIREMENTS} className="mt-8" />
+        <div className="mt-14 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div className="min-w-0">
             <p className="text-small">Empreinte SHA-256, pour vérifier que votre fichier est bien l'original</p>
             <code className="mt-1 block break-all font-sans text-[1rem] font-medium">{RELEASE.sha256}</code>
