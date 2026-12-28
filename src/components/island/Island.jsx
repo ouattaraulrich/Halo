@@ -16,6 +16,13 @@ function useViewportWidth() {
   return width;
 }
 
+/** The app's own spring home: soft, and never more than 8 px past its place. */
+function homeSpring(distance) {
+  const over = Math.log(Math.min(0.06, 8 / distance));
+  const ratio = -over / Math.hypot(Math.PI, over);
+  return { type: 'spring', stiffness: 64, damping: 2 * ratio * 8, mass: 1, velocity: 0, restDelta: 0.3 };
+}
+
 /** Dragged by the visitor, the island goes home 5 s after being dropped, as in the app. */
 function useGrab(movable, reduced) {
   const x = useMotionValue(0);
@@ -24,7 +31,10 @@ function useGrab(movable, reduced) {
   const dragged = useRef(false);
 
   useEffect(() => {
-    const goHome = () => [x, y].forEach((value) => animate(value, 0, { duration: reduced ? 0 : 0.45, ease: 'easeInOut' }));
+    const goHome = () => {
+      const transition = reduced ? { duration: 0 } : homeSpring(Math.hypot(x.get(), y.get()));
+      [x, y].forEach((value) => animate(value, 0, transition));
+    };
     if (!movable) goHome();
     timer.current = { goHome };
     return () => clearTimeout(timer.current.id);
