@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import {
-  AlarmClock, BatteryCharging, Check, CircleArrowDown, ChevronUp, FileText, MessageCircle, Pause, Play, SkipBack, SkipForward, Timer, Volume2,
+  AlarmClock, BatteryCharging, Check, CircleArrowDown, ChevronUp, FileText, MessageCircle, Move, Pause, Play, SkipBack, SkipForward, Timer, Volume2,
 } from 'lucide-react';
 import DownloadButton from '../DownloadButton';
 import { NAV_LINKS } from '../../lib/nav';
@@ -220,9 +220,11 @@ function File({ expanded }) {
   );
 }
 
-/** An alert that waits for an answer: an icon, two lines and one button. */
-function Alert({ expanded, icon: Icon, color, short, title, detail, action, onAction }) {
-  const badge = (size) => (
+/** An icon (or a picture) and two lines, with a button when an answer is expected. */
+function Alert({ expanded, icon: Icon, color, art, short, title, detail, action, onAction }) {
+  const badge = (size) => art ? (
+    <span className="shrink-0 rounded-[7px]" style={{ width: size * 1.4, height: size * 0.88, background: art }} />
+  ) : (
     <span className="grid shrink-0 place-items-center rounded-full text-ink" style={{ width: size, height: size, background: color }}>
       <Icon size={size * 0.54} strokeWidth={2.2} />
     </span>
@@ -237,7 +239,7 @@ function Alert({ expanded, icon: Icon, color, short, title, detail, action, onAc
         <p className="text-[15px] font-semibold leading-tight">{title}</p>
         <p className="mt-0.5 text-[13px] text-white/65">{detail}</p>
       </div>
-      <button type="button" className="h-9 whitespace-nowrap rounded-full bg-white/15 px-3.5 text-[13px] font-semibold transition-colors hover:bg-white/25" onClick={onAction}>{action}</button>
+      {action && <button type="button" className="h-9 whitespace-nowrap rounded-full bg-white/15 px-3.5 text-[13px] font-semibold transition-colors hover:bg-white/25" onClick={onAction}>{action}</button>}
     </div>
   );
 }
@@ -258,6 +260,20 @@ function Update({ expanded }) {
     <Alert
       expanded={expanded} icon={CircleArrowDown} color="#a4c9e8" short="Mise à jour"
       title="Nouvelle version" detail="Réglages conservés" action="Installer" onAction={() => show('message', true, { message: 'Halo est à jour' })}
+    />
+  );
+}
+
+const Grab = ({ expanded }) => (
+  <Alert expanded={expanded} icon={Move} color="#a4c9e8" short="Attrapez l'île" title="Attrapez l'île" detail="Elle revient après 5 secondes" />
+);
+
+function Picture({ expanded }) {
+  const { announce } = useIsland();
+  return (
+    <Alert
+      expanded={expanded} art="linear-gradient(#629fd6,#a4c9e8 55%,#f3c48c)" short="Capture"
+      title="Image · 1920 × 1080" detail="Dans le presse-papiers" action="Copier" onAction={() => announce('Image prête à coller')}
     />
   );
 }
@@ -299,9 +315,11 @@ export const VIEWS = {
   battery: { Content: Battery, compact: [196, 40], expanded: [320, 104] },
   alarm: { Content: Alarm, compact: [168, 44], expanded: [390, 92] },
   update: { Content: Update, compact: [150, 44], expanded: [390, 92] },
+  move: { Content: Grab, compact: [160, 44], expanded: [320, 92] },
+  image: { Content: Picture, compact: [130, 44], expanded: [390, 92] },
   file: { Content: File, compact: [170, 42], expanded: [340, 84] },
   drop: { Content: Drop, expanded: [340, 96] },
   message: { Content: Message, expanded: [312, 50] },
-  menu: { Content: Menu, expanded: [390, 380] },
+  menu: { Content: Menu, expanded: [390, 424] },
   download: { Content: Download, expanded: [280, 60] },
 };

@@ -7,6 +7,7 @@ import Alerts from './components/sections/Alerts';
 import Closing from './components/sections/Closing';
 import Day from './components/sections/Day';
 import Demo from './components/sections/Demo';
+import Handy from './components/sections/Handy';
 import Hero from './components/sections/Hero';
 import Install from './components/sections/Install';
 import Screens from './components/sections/Screens';
@@ -37,6 +38,7 @@ function Page() {
         <Demo />
         <Settings />
         <Screens />
+        <Handy />
         <Alerts />
         <Install />
         <Closing />

@@ -1,5 +1,5 @@
 import { forwardRef, useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, animate, motion, useMotionValue, useReducedMotion } from 'framer-motion';
 import { useIsland } from './IslandContext';
 import { VIEWS } from './views';
 
@@ -16,11 +16,40 @@ function useViewportWidth() {
   return width;
 }
 
+/** Dragged by the visitor, the island goes home 5 s after being dropped, as in the app. */
+function useGrab(movable, reduced) {
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+  const timer = useRef();
+  const dragged = useRef(false);
+
+  useEffect(() => {
+    const goHome = () => [x, y].forEach((value) => animate(value, 0, { duration: reduced ? 0 : 0.45, ease: 'easeInOut' }));
+    if (!movable) goHome();
+    timer.current = { goHome };
+    return () => clearTimeout(timer.current.id);
+  }, [movable, reduced, x, y]);
+
+  return {
+    drag: movable,
+    dragMomentum: false,
+    style: { x, y },
+    onPointerDownCapture: () => { dragged.current = false; },
+    onDragStart: () => { dragged.current = true; clearTimeout(timer.current.id); },
+    onDragEnd: () => { timer.current.id = setTimeout(timer.current.goHome, 5000); },
+    // The click that ends a drag must not press the button under the pointer.
+    onClickCapture: (event) => {
+      if (dragged.current && event.detail > 0) { event.preventDefault(); event.stopPropagation(); }
+    },
+  };
+}
+
 /** The page's only protagonist. `ref` exposes the pill so the sky can shine from behind it. */
 const Island = forwardRef(function Island(_, ref) {
-  const { view, prefs, show, leave } = useIsland();
+  const { view, movable, prefs, show, leave } = useIsland();
   const viewport = useViewportWidth();
   const reduced = useReducedMotion();
+  const grab = useGrab(movable, reduced);
   const { mode, expanded } = view;
   const { Content, ...sizes } = VIEWS[mode];
 
@@ -46,6 +75,7 @@ const Island = forwardRef(function Island(_, ref) {
   return (
     <motion.div
       ref={ref}
+      {...grab}
       id="ile"
       role="region"
       aria-label="Île Halo"
@@ -53,7 +83,7 @@ const Island = forwardRef(function Island(_, ref) {
       animate={{ width, height, borderRadius: radius }}
       whileHover={expanded || reduced ? undefined : { scale: 1.05 }}
       transition={reduced ? { duration: 0 } : SPRING}
-      className="pointer-events-auto relative overflow-hidden bg-black text-white"
+      className={`pointer-events-auto relative overflow-hidden bg-black text-white ${movable ? 'cursor-grab active:cursor-grabbing' : ''}`}
     >
       <AnimatePresence initial={false}>
         <motion.div

@@ -10,6 +10,7 @@ export const DEFAULT_PREFS = { width: 100, radius: 100, halo: 100 };
 export function IslandProvider({ children }) {
   const [view, setView] = useState({ mode: 'music', expanded: false });
   const [prefs, setPrefs] = useState(DEFAULT_PREFS);
+  const [movable, setMovable] = useState(false); // can the visitor grab the island here?
   const scene = useRef(view); // what the current section asks for, restored after a message
   const timer = useRef();
 
@@ -18,8 +19,9 @@ export function IslandProvider({ children }) {
     setView({ mode, expanded, ...extra });
   }, []);
 
-  const enterScene = useCallback(({ sky, mode, expanded = false }) => {
+  const enterScene = useCallback(({ sky, mode, expanded = false, movable: grab = false }) => {
     setSky(sky);
+    setMovable(grab);
     scene.current = { mode, expanded };
     show(mode, expanded);
   }, [show]);
@@ -33,8 +35,8 @@ export function IslandProvider({ children }) {
   }, [show]);
 
   const value = useMemo(
-    () => ({ view, prefs, setPrefs, show, enterScene, leave, announce }),
-    [view, prefs, show, enterScene, leave, announce],
+    () => ({ view, movable, prefs, setPrefs, show, enterScene, leave, announce }),
+    [view, movable, prefs, show, enterScene, leave, announce],
   );
   return <IslandContext.Provider value={value}>{children}</IslandContext.Provider>;
 }
