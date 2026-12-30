@@ -3,6 +3,7 @@ export const NAV_LINKS = [
   { href: '#essai', label: 'Essayer' },
   { href: '#reglages', label: 'Réglages' },
   { href: '#gestes', label: 'Gestes' },
+  { href: '#voix', label: 'Voix' },
   { href: '#alertes', label: 'Alertes' },
   { href: '#installation', label: 'Installation' },
 ];

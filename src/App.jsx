@@ -12,6 +12,7 @@ import Hero from './components/sections/Hero';
 import Install from './components/sections/Install';
 import Screens from './components/sections/Screens';
 import Settings from './components/sections/Settings';
+import Voice from './components/sections/Voice';
 import { useScenes, useSmoothScroll, useStage } from './lib/useScroll';
 
 function Page() {
@@ -39,6 +40,7 @@ function Page() {
         <Settings />
         <Screens />
         <Handy />
+        <Voice />
         <Alerts />
         <Install />
         <Closing />

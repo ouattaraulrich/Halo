@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import {
-  AlarmClock, BatteryCharging, Check, CircleArrowDown, ChevronUp, FileText, MessageCircle, Move, Pause, Play, SkipBack, SkipForward, Timer, Volume2,
+  AlarmClock, BatteryCharging, Check, CircleArrowDown, ChevronUp, FileText, MessageCircle, Mic, Move, Pause, Play, SkipBack, SkipForward, Timer, Volume2,
 } from 'lucide-react';
 import DownloadButton from '../DownloadButton';
 import { NAV_LINKS } from '../../lib/nav';
@@ -268,6 +268,10 @@ const Grab = ({ expanded }) => (
   <Alert expanded={expanded} icon={Move} color="#a4c9e8" short="Attrapez l'île" title="Attrapez l'île" detail="Elle revient après 5 secondes" />
 );
 
+const Listening = ({ expanded }) => (
+  <Alert expanded={expanded} icon={Mic} color="#f3c48c" short="Hey Halo" title="Je vous écoute" detail="« Ouvre deux onglets YouTube »" />
+);
+
 function Picture({ expanded }) {
   const { announce } = useIsland();
   return (
@@ -316,10 +320,11 @@ export const VIEWS = {
   alarm: { Content: Alarm, compact: [168, 44], expanded: [390, 92] },
   update: { Content: Update, compact: [150, 44], expanded: [390, 92] },
   move: { Content: Grab, compact: [160, 44], expanded: [320, 92] },
+  voice: { Content: Listening, compact: [140, 44], expanded: [340, 92] },
   image: { Content: Picture, compact: [130, 44], expanded: [390, 92] },
   file: { Content: File, compact: [170, 42], expanded: [340, 84] },
   drop: { Content: Drop, expanded: [340, 96] },
   message: { Content: Message, expanded: [312, 50] },
-  menu: { Content: Menu, expanded: [390, 424] },
+  menu: { Content: Menu, expanded: [390, 468] },
   download: { Content: Download, expanded: [280, 60] },
 };

@@ -18,7 +18,7 @@ const FACTS = [
 const REQUIREMENTS = [
   ['Processeur', '64\u00a0bits'],
   ['Mémoire', '4\u00a0Go'],
-  ['Espace libre', '200\u00a0Mo'],
+  ['Espace libre', '250\u00a0Mo'],
   ['Internet', 'Facultatif'],
 ];
 
